@@ -1,39 +1,61 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <title>ปาล์มดอนสัก — บัญชีรายรับ-รายจ่าย</title>
-<style>
-:root{--bg:#f4f7f4;--card:#fff;--tx:#1b2a1f;--mu:#6b7a6f;--bd:#dfe7df;--g:#2f7d4a;--r:#c0392b;--b:#2563eb}
-@media(prefers-color-scheme:dark){:root{--bg:#121813;--card:#1b231d;--tx:#e8f0ea;--mu:#93a398;--bd:#2c382f;--g:#4cc27a;--r:#ef6b5c;--b:#6ea0ff}}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans Thai",sans-serif;background:var(--bg);color:var(--tx);padding-bottom:70px}
-header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--bd);padding:10px 14px;display:flex;align-items:center;gap:10px}
-header h1{font-size:16px;margin:0;flex:1}#st{font-size:11px;font-weight:700}
-nav{display:flex;gap:6px;padding:10px 14px;overflow-x:auto}
-nav button,.chip{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:7px 14px;border-radius:99px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
-nav button.on,.chip.on{background:var(--g);color:#fff;border-color:var(--g)}
-main{padding:0 14px;max-width:900px;margin:auto}.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}.k{font-size:11px;color:var(--mu);font-weight:700}.v{font-size:20px;font-weight:900;margin-top:2px}
-.pos{color:var(--g)}.neg{color:var(--r)}.row{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--bd)}.row:first-child{border-top:0}
-.row .m{flex:1;min-width:0}.row .t{font-weight:700;font-size:14px}.row .s{font-size:11.5px;color:var(--mu)}.row .a{font-weight:900;text-align:right;font-size:14px}
-input,select,textarea{width:100%;padding:9px 11px;border:1px solid var(--bd);border-radius:9px;background:var(--bg);color:var(--tx);font:inherit;font-size:14px}
-label{font-size:11.5px;font-weight:700;color:var(--mu);display:block;margin:10px 0 4px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.btn{border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:800;font-size:14px;cursor:pointer;background:var(--g);color:#fff}.btn.o{background:none;border:1px solid var(--bd);color:var(--tx)}.btn.d{background:var(--r)}
-.fab{position:fixed;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;font-size:28px;box-shadow:0 6px 18px #0004;z-index:6}
-.bg{position:fixed;inset:0;background:#0007;display:none;align-items:flex-end;justify-content:center;z-index:20}.bg.open{display:flex}
-.md{background:var(--card);width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px}
-@media(min-width:600px){.bg{align-items:center}.md{border-radius:18px}}
-.ig{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}.th{position:relative;aspect-ratio:1;border:1px solid var(--bd);border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:10px;text-align:center;cursor:pointer;background:var(--bg)}
-.th img{width:100%;height:100%;object-fit:cover}.th b{position:absolute;top:2px;right:2px;background:#000a;color:#fff;border-radius:50%;width:18px;height:18px;line-height:18px;font-size:11px}
-.ad{border:2px dashed var(--bd);color:var(--mu);font-size:22px}.ad input{display:none}
-.mini{display:inline-flex;gap:4px;margin-top:3px}.mini span{font-size:10px;border:1px solid var(--bd);border-radius:6px;padding:1px 6px;cursor:pointer}
-#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#222;color:#fff;padding:9px 16px;border-radius:99px;font-size:13px;display:none;z-index:50;max-width:90vw}
-#vw img{max-width:94vw;max-height:90vh;border-radius:10px}.warn{background:#fff6dd;color:#7a5a00;border:1px solid #f0d78a;border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:13px}
-svg text{fill:var(--mu);font-size:10px}
+<style>:root{--bg:#f2f5f3;--card:#fff;--tx:#14201a;--mu:#6a7a70;--bd:#e4ebe6;--g:#1f8a4c;--g2:#e6f4ec;--r:#d64545;--r2:#fdecec;--b:#2f6bff;--b2:#e8efff;--y2:#fff3d6;--yt:#7a5a00;--sh:0 1px 2px rgba(20,40,28,.04),0 8px 24px rgba(20,40,28,.06)}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1411;--card:#17201a;--tx:#e9f1ec;--mu:#8fa196;--bd:#25322a;--g:#4cc27a;--g2:#1c3326;--r:#ef6b5c;--r2:#3a1f1e;--b:#7aa5ff;--b2:#1d2a4a;--y2:#3a2f12;--yt:#f0d78a;--sh:0 8px 24px rgba(0,0,0,.35)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Noto Sans Thai","Sarabun",system-ui,sans-serif;background:var(--bg);color:var(--tx);font-variant-numeric:tabular-nums;padding-bottom:90px;line-height:1.45}
+.top{position:sticky;top:0;z-index:8;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
+.top>div{max-width:1180px;margin:auto;padding:10px 18px;display:flex;align-items:center;gap:12px}
+.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#17703c,#2fb36a);display:grid;place-items:center;font-size:20px;box-shadow:0 4px 12px rgba(31,138,76,.35)}
+.brand{flex:1}.brand b{display:block;font-size:16px;letter-spacing:-.2px}.brand small{color:var(--mu);font-size:11.5px}
+.pill{font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:99px;background:var(--bg);border:1px solid var(--bd);white-space:nowrap}
+.shell{max-width:1180px;margin:auto;display:grid;grid-template-columns:1fr;gap:0 24px;padding:0 18px}
+nav{display:flex;gap:8px;padding:12px 0;overflow-x:auto;scrollbar-width:none;position:sticky;top:59px;z-index:7;background:var(--bg)}nav::-webkit-scrollbar{display:none}
+nav button{display:flex;align-items:center;gap:8px;border:0;background:transparent;color:var(--mu);padding:9px 14px;border-radius:12px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap;transition:.15s}
+nav button i{font-style:normal;font-size:16px}nav button:hover{background:var(--card);color:var(--tx)}
+nav button.on{background:var(--card);color:var(--g);box-shadow:var(--sh)}
+@media(min-width:900px){.shell{grid-template-columns:210px 1fr}nav{flex-direction:column;top:84px;align-self:start;margin-top:18px;padding:0;gap:4px;overflow:visible;background:none}nav button{padding:11px 14px;font-size:14px}nav button.on{background:var(--g);color:#fff;box-shadow:0 6px 16px rgba(31,138,76,.3)}}
+main{min-width:0;padding-top:6px}@media(min-width:900px){main{padding-top:18px}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:var(--sh)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px}.grid .card{margin:0}
+.k{font-size:11.5px;color:var(--mu);font-weight:700;letter-spacing:.1px}.v{font-size:22px;font-weight:800;margin-top:2px;letter-spacing:-.4px}
+.pos{color:var(--g)}.neg{color:var(--r)}
+.st{display:flex;gap:12px;align-items:center}.ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:21px;flex:none}
+.ic.g,.av.g{background:var(--g2)}.ic.r,.av.r{background:var(--r2)}.ic.b,.av.b{background:var(--b2)}.ic.y{background:var(--y2)}
+.hero{display:flex;justify-content:space-between;align-items:center;gap:14px;color:#fff;background:linear-gradient(135deg,#145f33,#2fb36a);border-radius:24px;padding:24px 26px;margin-bottom:14px;box-shadow:0 14px 34px rgba(31,138,76,.28);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-40px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.08)}
+.hl{opacity:.85;font-size:13px;font-weight:600}.hv{font-size:clamp(32px,7vw,46px);font-weight:800;letter-spacing:-1px;line-height:1.15}.hs{opacity:.88;font-size:12.5px;margin-top:2px}
+.hm{background:rgba(255,255,255,.17);padding:12px 18px;border-radius:18px;text-align:center;font-size:24px;font-weight:800;position:relative;z-index:1}.hm small{display:block;font-size:10.5px;opacity:.85;font-weight:600}
+.row{display:flex;gap:12px;align-items:center;padding:12px 8px;border-radius:14px;transition:background .12s}.row:hover{background:var(--bg)}.row+.row{border-top:1px solid var(--bd)}
+.av{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:19px;flex:none}
+.row .m{flex:1;min-width:0}.row .t{font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row .s{font-size:12px;color:var(--mu)}.row .a{font-weight:800;text-align:right;font-size:14.5px;white-space:nowrap}
+input,select,textarea{width:100%;padding:11px 13px;border:1.5px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);font:inherit;font-size:14.5px;transition:.15s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--g);box-shadow:0 0 0 4px color-mix(in srgb,var(--g) 18%,transparent);background:var(--card)}
+label{font-size:12px;font-weight:700;color:var(--mu);display:block;margin:12px 0 5px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{border:0;border-radius:12px;padding:11px 18px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;background:var(--g);color:#fff;transition:.15s;box-shadow:0 4px 12px color-mix(in srgb,var(--g) 30%,transparent)}.btn:hover{filter:brightness(1.07);transform:translateY(-1px)}.btn:active{transform:none}
+.btn.o{background:var(--card);border:1.5px solid var(--bd);color:var(--tx);box-shadow:none}.btn.d{background:var(--r);box-shadow:none}
+.chip{border:1.5px solid var(--bd);background:var(--card);color:var(--mu);padding:7px 16px;border-radius:99px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;transition:.15s}.chip:hover{color:var(--tx)}.chip.on{background:var(--g);color:#fff;border-color:var(--g)}
+.seg{display:flex;gap:6px;background:var(--bg);padding:5px;border-radius:14px;margin:6px 0 2px}.seg .chip{flex:1;border:0;background:transparent;border-radius:10px;padding:9px}.seg #tI.on{background:var(--g);color:#fff}.seg #tE.on{background:var(--r);color:#fff}
+.fab{position:fixed;right:20px;bottom:20px;height:56px;min-width:56px;border-radius:99px;padding:0 18px;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;z-index:6;box-shadow:0 10px 26px rgba(31,138,76,.4)}.fab span{font-size:26px;line-height:1}.fab em{font-style:normal;display:none}@media(min-width:700px){.fab em{display:inline}}
+.bg{position:fixed;inset:0;background:rgba(10,20,14,.55);backdrop-filter:blur(3px);display:none;align-items:flex-end;justify-content:center;z-index:20}.bg.open{display:flex}
+.md{background:var(--card);width:100%;max-width:540px;max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;padding:18px;animation:up .22s ease}@keyframes up{from{transform:translateY(30px);opacity:0}}
+@media(min-width:600px){.bg{align-items:center}.md{border-radius:26px}}
+.act{position:sticky;bottom:-18px;background:var(--card);padding:12px 0 2px;margin-top:12px;display:flex;gap:8px}.act .btn:nth-child(2){flex:1}
+.ig{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:6px}.th{position:relative;aspect-ratio:1;border:1.5px solid var(--bd);border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:10px;text-align:center;cursor:pointer;background:var(--bg)}
+.th img{width:100%;height:100%;object-fit:cover}.th b{position:absolute;top:3px;right:3px;background:#000a;color:#fff;border-radius:50%;width:19px;height:19px;line-height:19px;font-size:12px}
+.ad{border-style:dashed;color:var(--mu);font-size:24px}.ad input{display:none}
+#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:#16221b;color:#fff;padding:11px 18px;border-radius:14px;font-size:13.5px;font-weight:600;display:none;z-index:50;max-width:90vw;box-shadow:0 10px 30px #0005}
+#vw img{max-width:94vw;max-height:90vh;border-radius:14px}
+.warn{background:var(--y2);color:var(--yt);border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:13px}
+svg text{fill:var(--mu);font-size:10px}td,th{padding:10px 8px;border-top:1px solid var(--bd)}
 </style></head><body>
-<header><h1>🌴 ปาล์มดอนสัก</h1><span id="st"></span></header>
-<nav id="nav"></nav>
-<main id="app"></main>
-<button class="btn fab" onclick="tab==='fert'?openFert():openForm()" aria-label="เพิ่มรายการ">＋</button>
+<header class="top"><div><div class="logo">🌴</div><div class="brand"><b>ปาล์มดอนสัก</b><small>บัญชีรายรับ-รายจ่ายสวนปาล์ม</small></div><span id="st" class="pill"></span></div></header>
+<div class="shell"><nav id="nav"></nav>
+<main id="app"></main></div>
+<button class="btn fab" onclick="tab==='fert'?openFert():openForm()" aria-label="เพิ่มรายการ"><span>＋</span><em id="fabT">เพิ่มรายการ</em></button>
 <div class="bg" id="fm" onclick="if(event.target===this)closeForm()"><div class="md" id="fb"></div></div>
 <div class="bg" id="vw" onclick="this.classList.remove('open')" style="align-items:center"><img id="vi" alt=""></div>
 <textarea id="gsrc" readonly style="position:fixed;left:-9999px;top:0">const SPREADSHEET_ID = '1Y3SJzywuCzjZEn9OwjKK3WkZzMvRpCzKq_gGt8ABrrc';
@@ -160,7 +182,7 @@ function n0(n){return Math.round(Number(n||0)).toLocaleString('th-TH')}
 function thDate(d){var p=(d||'').split('-');return p.length<3?'':(+p[2])+'/'+(+p[1])+'/'+(+p[0]+543)}
 var MON=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
 function toast(m,ok){var t=$('toast');t.textContent=m;t.style.background=ok===false?'#b3261e':'#222';t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display='none'},3000)}
-function status(s){var m={load:['🔄 กำลังโหลด','#c9980f'],save:['☁️ กำลังบันทึก','#2563eb'],ok:['✅ ซิงค์แล้ว','#2f7d4a'],err:['⚠️ ออฟไลน์','#c0392b'],loc:['💾 โหมดเครื่องนี้','#6b7a6f']}[s];$('st').innerHTML='<span style="color:'+m[1]+'">'+m[0]+'</span>'}
+function status(s){var m={load:['🔄 กำลังโหลด','#c98a0b'],save:['☁️ กำลังบันทึก','#2f6bff'],ok:['● ซิงค์แล้ว','#1f8a4c'],err:['● ออฟไลน์','#d64545'],loc:['💾 ในเครื่อง','#6a7a70']}[s];$('st').innerHTML='<span style="color:'+m[1]+'">'+m[0]+'</span>'}
 
 /* ---------- ข้อมูลเดิม (จากตาราง Google Sheet 68 รายการ) ---------- */
 function baseItems(){return BASE_RAW.split(';').map(function(r,i){var c=r.split('|'),inc=c[1]==='I',qty=+c[3],pr=+c[4],lab=+c[5],gross=Math.round(qty*pr*100)/100;
@@ -228,14 +250,14 @@ function openForm(id){
  pf=it?(it.files||[]).map(function(f){return{name:f.name,type:f.type||'image/jpeg',fileId:driveId(f),driveUrl:f.driveUrl||'',dataUrl:(f.dataUrl&&f.dataUrl.indexOf('data:')===0)?f.dataUrl:''}}):[];
  var d=it||{},today=new Date().toISOString().slice(0,10);
  var descs={};items.forEach(function(x){descs[x.desc]=1});
- $('fb').innerHTML='<h3 style="margin:0 0 8px">'+(it?'แก้ไขรายการ':'เพิ่มรายการ')+'</h3><div style="display:flex;gap:8px"><button class="chip" id="tI" onclick="setT(\'income\')" style="flex:1">รายรับ</button><button class="chip" id="tE" onclick="setT(\'expense\')" style="flex:1">รายจ่าย</button></div>'
+ $('fb').innerHTML='<h3 style="margin:0 0 8px">'+(it?'แก้ไขรายการ':'เพิ่มรายการ')+'</h3><div class="seg"><button class="chip" id="tI" onclick="setT(\'income\')">🌴 รายรับ</button><button class="chip" id="tE" onclick="setT(\'expense\')">🧾 รายจ่าย</button></div>'
  +'<div class="two"><div><label>วันที่</label><input type="date" id="fD" value="'+(d.date||today)+'"></div><div><label>หมวดหมู่</label><input id="fC" list="cl" value="'+esc(d.category||'')+'"><datalist id="cl"></datalist></div></div>'
  +'<label>รายการ</label><input id="fR" list="dl" value="'+esc(d.desc||'')+'"><datalist id="dl">'+Object.keys(descs).map(function(x){return'<option value="'+esc(x)+'">'}).join('')+'</datalist>'
  +'<div class="two"><div><label id="lQ">จำนวน</label><input type="number" step="any" id="fQ" value="'+(d.type==='income'?d.weight:d.qty||'')+'" oninput="calc()"></div><div><label>ราคา/หน่วย (บาท)</label><input type="number" step="any" id="fP" value="'+(d.type==='income'?d.price:d.unitPrice||'')+'" oninput="calc()"></div></div>'
  +'<div class="two" id="inc"><div><label>ค่าแรง (บาท)</label><input type="number" step="any" id="fL" value="'+(d.labor||'')+'" oninput="laborTouched=true;calc()"></div><div><label>ระยะเวลา (วัน)</label><input type="number" id="fU" value="'+(d.duration||'')+'"></div></div>'
  +'<div class="card" id="sum" style="margin:10px 0 0;font-weight:800"></div><label>หมายเหตุ</label><textarea id="fN" rows="2">'+esc(d.note||'')+'</textarea>'
  +'<label>📸 แนบรูปใบเสร็จ/เอกสาร (สูงสุด 5)</label><div class="ig" id="ig"></div>'
- +'<div style="display:flex;gap:8px;margin-top:14px"><button class="btn o" onclick="closeForm()">ยกเลิก</button><button class="btn" style="flex:1" onclick="saveItem()">บันทึก</button>'+(it?'<button class="btn d" onclick="del(\''+it.id+'\')">ลบ</button>':'')+'</div>';
+ +'<div class="act"><button class="btn o" onclick="closeForm()">ยกเลิก</button><button class="btn" onclick="saveItem()">บันทึก</button>'+(it?'<button class="btn d" onclick="del(\''+it.id+'\')">ลบ</button>':'')+'</div>';
  setT(mType,true);grid();$('fm').classList.add('open')}
 function closeForm(){$('fm').classList.remove('open')}
 function setT(t,init){mType=t;$('tI').classList.toggle('on',t==='income');$('tE').classList.toggle('on',t==='expense');$('inc').style.display=t==='income'?'grid':'none';$('lQ').textContent=t==='income'?'น้ำหนัก (กก.)':'จำนวน';
@@ -253,20 +275,21 @@ function saveItem(){var v=vals(),date=$('fD').value,desc=$('fR').value.trim();if
 function del(id){if(!confirm('ลบรายการนี้?'))return;items=items.filter(function(x){return x.id!==id});mark(id,1);save();closeForm();render();toast('ลบแล้ว')}
 
 /* ---------- แสดงผล ---------- */
-function render(){$('nav').innerHTML=[['dash','📊 ภาพรวม'],['inc','💰 รายรับ'],['exp','🧾 รายจ่าย'],['list','📋 ทั้งหมด'],['fert','🌿 ปุ๋ย'],['ana','🧮 วิเคราะห์'],['chart','📈 กราฟ'],['sum','📅 สรุปรายปี'],['set','⚙️ ตั้งค่า']].map(function(t){return'<button class="'+(tab===t[0]?'on':'')+'" onclick="tab=\''+t[0]+'\';render();scrollTo(0,0)">'+t[1]+'</button>'}).join('');
- $('app').innerHTML=banner()+({dash:dash,inc:list,exp:list,list:list,fert:fertTab,ana:ana,chart:charts,sum:sumTab,set:sett}[tab])()}
+function render(){$('nav').innerHTML=[['dash','📊 ภาพรวม'],['inc','💰 รายรับ'],['exp','🧾 รายจ่าย'],['list','📋 ทั้งหมด'],['fert','🌿 ปุ๋ย'],['ana','🧮 วิเคราะห์'],['chart','📈 กราฟ'],['sum','📅 สรุปรายปี'],['set','⚙️ ตั้งค่า']].map(function(t){var q2=t[1].split(' ');return'<button class="'+(tab===t[0]?'on':'')+'" onclick="tab=\''+t[0]+'\';render();scrollTo(0,0)"><i>'+q2[0]+'</i><span>'+q2[1]+'</span></button>'}).join('');
+ $('fabT').textContent=tab==='fert'?'บันทึกปุ๋ย':tab==='exp'?'เพิ่มรายจ่าย':tab==='inc'?'เพิ่มรายรับ':'เพิ่มรายการ';$('app').innerHTML=banner()+({dash:dash,inc:list,exp:list,list:list,fert:fertTab,ana:ana,chart:charts,sum:sumTab,set:sett}[tab])()}
 function banner(){return(!loaded&&hasGas())?'<div class="warn">⚠️ เชื่อมต่อ Cloud ไม่ได้ — เพิ่ม/แก้ไขได้ตามปกติ เก็บในเครื่องก่อนและซิงค์ให้เมื่อเชื่อมต่อได้ <button class="btn" style="padding:5px 12px;font-size:12px;margin-left:6px" onclick="retry()">ลองเชื่อมต่อใหม่</button><div style="font-size:11.5px;margin-top:4px">ถ้ายังไม่หาย: ตรวจว่า Deploy เป็น Web app และ "Who has access: Anyone" แล้วกด 🔍 ทดสอบ ในแท็บตั้งค่า</div></div>':''}
 function yrs(){return'<div style="display:flex;gap:6px;overflow-x:auto;margin-bottom:12px">'+['all'].concat(years()).map(function(y){return'<button class="chip '+((y==='all'&&selY==='all')||y===selY?'on':'')+'" onclick="selY='+(y==='all'?"'all'":y)+';render()">'+(y==='all'?'ทั้งหมด':y+543)+'</button>'}).join('')+'</div>'}
 function inY(i){return selY==='all'||+(i.date||'').slice(0,4)===selY}
-function dash(){var L=items.filter(inY),inc=0,exp=0,wt=0,gr=0,lab=0;L.forEach(function(i){if(i.type==='income'){inc+=i.amount;wt+=i.weight||0;gr+=i.grossAmount||0;lab+=i.labor||0}else exp+=i.amount});
- var pr=wt?gr/wt:0,h=(hasBase()||!hasGas()?'':'<div class="warn">ยังไม่ได้นำเข้าข้อมูลเดิมจากตาราง Google Sheet (68 รายการ) — ไปที่แท็บ ⚙️ ตั้งค่า เพื่อนำเข้า</div>')+yrs();
- h+='<div class="grid"><div class="card"><div class="k">รายรับสุทธิ (หลังหักค่าแรง)</div><div class="v pos">'+n0(inc)+'</div></div><div class="card"><div class="k">รายจ่าย</div><div class="v neg">'+n0(exp)+'</div></div><div class="card"><div class="k">คงเหลือ</div><div class="v '+(inc-exp>=0?'pos':'neg')+'">'+n0(inc-exp)+'</div></div><div class="card"><div class="k">ผลผลิต / ราคาเฉลี่ย</div><div class="v">'+n0(wt)+' กก.</div><div class="s k">เฉลี่ย '+n2(pr)+' บาท/กก.</div></div></div>';
- var by=selY==='all'?null:selY;if(by){var mi=[],me=[],mx=1;for(var m=0;m<12;m++){mi[m]=0;me[m]=0}L.forEach(function(i){var m=+i.date.slice(5,7)-1;if(i.type==='income')mi[m]+=i.amount;else me[m]+=i.amount});mx=Math.max.apply(null,mi.concat(me,[1]));
-  var s='<svg viewBox="0 0 600 190" width="100%">';for(m=0;m<12;m++){var x=15+m*48,a=mi[m]/mx*140,b=me[m]/mx*140;s+='<rect x="'+x+'" y="'+(150-a)+'" width="18" height="'+a+'" rx="3" fill="var(--g)"/><rect x="'+(x+20)+'" y="'+(150-b)+'" width="18" height="'+b+'" rx="3" fill="var(--r)"/><text x="'+(x+19)+'" y="168" text-anchor="middle">'+MON[m]+'</text>'}
-  h+='<div class="card"><div class="k" style="margin-bottom:6px">รายเดือน ปี '+(by+543)+' <span class="pos">■ รับสุทธิ</span> <span class="neg">■ จ่าย</span></div>'+s+'</svg></div>'}
- return h+'<div class="card"><div class="k">รายการล่าสุด</div>'+(L.slice().sort(cmp).slice(0,6).map(rowH).join('')||'<div class="s k">ไม่มีข้อมูล</div>')+'</div>'}
+function dash(){var L=items.filter(inY),inc=0,exp=0,wt=0,gr=0,tr=0;L.forEach(function(i){if(i.type==='income'){inc+=i.amount;wt+=i.weight||0;gr+=i.grossAmount||0;tr++}else exp+=i.amount});
+ var pr=wt?gr/wt:0,bal=inc-exp,h=(hasBase()||!hasGas()?'':'<div class="warn">ยังไม่ได้นำเข้าข้อมูลเดิมจากตาราง Google Sheet (68 รายการ) — ไปที่แท็บ ตั้งค่า เพื่อนำเข้า</div>')+yrs();
+ var st=function(ic,c,k,v,sub){return'<div class="card st"><div class="ic '+c+'">'+ic+'</div><div><div class="k">'+k+'</div><div class="v">'+v+'</div>'+(sub?'<div class="k">'+sub+'</div>':'')+'</div></div>'};
+ h+='<div class="hero"><div><div class="hl">คงเหลือสุทธิ · '+(selY==='all'?'ทุกปี':'ปี '+(selY+543))+'</div><div class="hv">฿'+n0(bal)+'</div><div class="hs">รับสุทธิ '+n0(inc)+' − จ่าย '+n0(exp)+' บาท</div></div><div class="hm">'+(inc?Math.round(bal/inc*100):0)+'%<small>อัตราคงเหลือ</small></div></div>'
+ +'<div class="grid">'+st('🌴','g','รายรับสุทธิ','<span class="pos">฿'+n0(inc)+'</span>','หลังหักค่าแรง')+st('🧾','r','รายจ่าย','<span class="neg">฿'+n0(exp)+'</span>')+st('⚖️','b','ผลผลิตรวม',n0(wt)+' กก.','เฉลี่ย '+n2(pr)+' บาท/กก.')+st('🚜','y','รอบที่ตัด',tr+' รอบ',tr?'เฉลี่ย '+n0(wt/tr)+' กก./รอบ':'')+'</div>';
+ if(selY!=='all'){var mi=[],me=[];for(var m=0;m<12;m++){mi[m]=0;me[m]=0}L.forEach(function(i){var m=+i.date.slice(5,7)-1;if(i.type==='income')mi[m]+=i.amount;else me[m]+=i.amount});
+  h+='<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b>รายเดือน ปี '+(selY+543)+'</b><span class="k"><span class="pos">●</span> รับสุทธิ &nbsp;<span class="neg">●</span> จ่าย</span></div>'+barSvg(MON,[{v:mi,c:'var(--g)'},{v:me,c:'var(--r)'}])+'</div>'}
+ return h+'<div class="card"><div style="display:flex;justify-content:space-between;margin-bottom:4px"><b>รายการล่าสุด</b><a class="k" style="cursor:pointer;color:var(--g)" onclick="tab=\'list\';render()">ดูทั้งหมด →</a></div>'+(L.slice().sort(cmp).slice(0,6).map(rowH).join('')||'<div class="k" style="padding:16px 0">ยังไม่มีข้อมูลในปีนี้</div>')+'</div>'}
 function cmp(a,b){return a.date<b.date?1:a.date>b.date?-1:0}
-function rowH(i){var inc=i.type==='income',fs=(i.files||[]);return'<div class="row" onclick="openForm(\''+i.id+'\')" style="cursor:pointer"><div class="m"><div class="t">'+esc(i.desc)+(fs.length?' 📎'+fs.length:'')+'</div><div class="s">'+thDate(i.date)+' · '+esc(i.category||'')+' · '+(inc?n0(i.weight)+' กก. × '+n2(i.price):n0(i.qty)+' × '+n2(i.unitPrice))+'</div></div><div class="a '+(inc?'pos':'neg')+'">'+(inc?'+':'−')+n2(i.amount)+'</div></div>'}
+function rowH(i){var inc=i.type==='income',fs=(i.files||[]);return'<div class="row" onclick="openForm(\''+i.id+'\')" style="cursor:pointer"><div class="av '+(inc?'g':'r')+'">'+(inc?'🌴':'🧾')+'</div><div class="m"><div class="t">'+esc(i.desc)+(fs.length?' 📎'+fs.length:'')+'</div><div class="s">'+thDate(i.date)+' · '+esc(i.category||'')+' · '+(inc?n0(i.weight)+' กก. × '+n2(i.price):n0(i.qty)+' × '+n2(i.unitPrice))+'</div></div><div class="a '+(inc?'pos':'neg')+'">'+(inc?'+':'−')+n2(i.amount)+'</div></div>'}
 function curFx(){return tab==='inc'?'income':tab==='exp'?'expense':null}
 function lrows(){var fx=curFx(),t=0,L=items.filter(inY).filter(function(i){return(fx?i.type===fx:(ft==='all'||i.type===ft))&&(!q||(i.desc+' '+(i.category||'')+' '+(i.note||'')).toLowerCase().indexOf(q.toLowerCase())>-1)}).sort(cmp);L.forEach(function(i){t+=i.amount});
  return'<div class="k" style="margin-bottom:6px">'+L.length+' รายการ · รวม <b>'+n2(t)+'</b> บาท'+(fx==='income'?' (สุทธิหลังหักค่าแรง)':'')+'</div>'+L.map(rowH).join('')+(L.length?'':'<div class="k">ไม่พบรายการ</div>')}
@@ -287,7 +310,7 @@ function fertTab(){var ys={},fs={};fert.forEach(function(f){ys[+(f.date||'').sli
  var h='<div style="display:flex;gap:6px;overflow-x:auto;margin-bottom:10px">'+['all'].concat(Object.keys(ys).map(Number).sort()).map(function(y){return'<button class="chip '+(y===fY?'on':'')+'" onclick="fY='+(y==='all'?"'all'":y)+';render()">'+(y==='all'?'ทุกปี':y+543)+'</button>'}).join('')+'</div>'
  +'<select style="margin-bottom:10px" onchange="fF=this.value;render()"><option value="">ทุกสูตร</option>'+Object.keys(fs).map(function(x){return'<option'+(x===fF?' selected':'')+'>'+esc(x)+'</option>'}).join('')+'</select>'
  +'<div class="grid"><div class="card"><div class="k">จำนวนครั้ง</div><div class="v">'+L.length+'</div></div><div class="card"><div class="k">ปุ๋ยรวม (กก.)</div><div class="v">'+n0(qty)+'</div></div><div class="card"><div class="k">ต้นทุนปุ๋ย</div><div class="v neg">'+n0(cost)+'</div></div><div class="card"><div class="k">ค่าแรงใส่ปุ๋ย</div><div class="v">'+n0(lab)+'</div></div></div>';
- return h+'<div class="card">'+(L.map(function(f){return'<div class="row" style="cursor:pointer" onclick="openFert(\''+f.id+'\')"><div class="m"><div class="t">'+esc(f.formula)+' · '+esc(f.round||'')+'</div><div class="s">'+thDate(f.date)+(f.time?' '+esc(f.time):'')+' · '+esc(f.fertType||'')+' · '+esc(f.method||'')+' · '+n0(f.area)+' ไร่ ('+n0(f.totalTree)+' ต้น) · '+n2(f.perTree)+' กก./ต้น'+(f.weather?' · '+esc(f.weather):'')+'</div></div><div class="a">'+n0(f.qty)+' กก.<div class="s">'+(f.cost?n0(f.cost)+' บาท':'')+'</div></div></div>'}).join('')||'<div class="k">ยังไม่มีบันทึก — กดปุ่ม ＋</div>')+'</div>'}
+ return h+'<div class="card">'+(L.map(function(f){return'<div class="row" style="cursor:pointer" onclick="openFert(\''+f.id+'\')"><div class="av b">🌿</div><div class="m"><div class="t">'+esc(f.formula)+' · '+esc(f.round||'')+'</div><div class="s">'+thDate(f.date)+(f.time?' '+esc(f.time):'')+' · '+esc(f.fertType||'')+' · '+esc(f.method||'')+' · '+n0(f.area)+' ไร่ ('+n0(f.totalTree)+' ต้น) · '+n2(f.perTree)+' กก./ต้น'+(f.weather?' · '+esc(f.weather):'')+'</div></div><div class="a">'+n0(f.qty)+' กก.<div class="s">'+(f.cost?n0(f.cost)+' บาท':'')+'</div></div></div>'}).join('')||'<div class="k">ยังไม่มีบันทึก — กดปุ่ม ＋</div>')+'</div>'}
 function openFert(id){
  var f=id?fert.filter(function(x){return x.id===id})[0]:{};fEid=id||null;var isC=f.formula&&FORM.indexOf(f.formula)<0;
  $('fb').innerHTML='<h3 style="margin:0 0 4px">'+(id?'✏️ แก้ไขบันทึกปุ๋ย':'🌿 บันทึกการใส่ปุ๋ย')+'</h3>'
@@ -299,7 +322,7 @@ function openFert(id){
  +'<div class="two"><div><label>วิธีใส่</label><select id="gM">'+opts(FMETH,f.method)+'</select></div><div><label>รอบที่ใส่</label><select id="gO">'+opts(FROUND,f.round)+'</select></div></div>'
  +'<div class="two"><div><label>สภาพอากาศ</label><select id="gW">'+opts(FWEA,f.weather)+'</select></div><div><label>จำนวนคนงาน</label><input type="number" id="gK" value="'+(f.workers||'')+'"></div></div>'
  +'<label>ค่าแรง (บาท)</label><input type="number" step="any" id="gL" value="'+(f.laborCost||'')+'"><label>หมายเหตุ</label><textarea id="gN" rows="2">'+esc(f.note||'')+'</textarea>'
- +'<div style="display:flex;gap:8px;margin-top:14px"><button class="btn o" onclick="closeForm()">ยกเลิก</button><button class="btn" style="flex:1" onclick="saveFert()">บันทึก</button>'+(id?'<button class="btn d" onclick="delFert(\''+id+'\')">ลบ</button>':'')+'</div>';
+ +'<div class="act"><button class="btn o" onclick="closeForm()">ยกเลิก</button><button class="btn" onclick="saveFert()">บันทึก</button>'+(id?'<button class="btn d" onclick="delFert(\''+id+'\')">ลบ</button>':'')+'</div>';
  calcF();$('fm').classList.add('open')}
 function fv(){var g=function(i){return parseFloat($(i).value)||0},q=g('gQ'),a=g('gA'),r=g('gR')||22,c=g('gC'),t=Math.round(a*r);return{q:q,a:a,r:r,c:c,t:t,pr:a?q/a:0,pt:t?q/t:0,cpt:t&&c?c/t:0}}
 function calcF(){var v=fv(),m='';if(v.q&&v.a){m='ต้นทั้งหมด '+n0(v.t)+' ต้น · '+n2(v.pr)+' กก./ไร่ · <b>'+n2(v.pt)+' กก./ต้น</b>'+(v.cpt?' · ต้นทุน '+n2(v.cpt)+' บาท/ต้น':'');
@@ -328,16 +351,21 @@ function sumTab(){var Y={};items.forEach(function(i){var y=+(i.date||'').slice(0
  return'<div class="card" style="overflow-x:auto;padding:6px"><table style="width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;text-align:right"><thead><tr style="color:var(--mu)"><th style="text-align:left;padding:8px">ปี พ.ศ.</th><th>ผลผลิต กก.</th><th>ราคาเฉลี่ย</th><th>รับรวม</th><th>ค่าแรง</th><th>รับสุทธิ</th><th>จ่าย</th><th>คงเหลือ</th></tr></thead><tbody>'+ks.map(function(y){return row(+y+543,Y[y])}).join('')+row('รวม',T,1)+'</tbody></table></div><style>td,th{padding:8px;border-top:1px solid var(--bd)}</style>'}
 
 /* ---------- กราฟ ---------- */
-function barSvg(lb,S){var n=lb.length,gw=560/n,bw=Math.min(22,gw/(S.length+.6)),mx=1,o;S.forEach(function(x){x.v.forEach(function(y){if(y>mx)mx=y})});o='<svg viewBox="0 0 600 185" width="100%"><text x="20" y="12">สูงสุด '+n0(mx)+'</text>';
- lb.forEach(function(l,k){var x0=20+k*gw+(gw-bw*S.length)/2;S.forEach(function(x,j){var h=x.v[k]/mx*140;o+='<rect x="'+(x0+j*bw)+'" y="'+(150-h)+'" width="'+(bw-2)+'" height="'+h+'" rx="2" fill="'+x.c+'"/>'});o+='<text x="'+(20+k*gw+gw/2)+'" y="166" text-anchor="middle">'+l+'</text>'});return o+'</svg>'}
-function lineSvg(lb,v,c){var mn=1e18,mx=-1e18,n=v.length,pp=[],o;v.forEach(function(x){if(x!=null){mn=Math.min(mn,x);mx=Math.max(mx,x)}});if(mn>mx)return'<div class="k">ไม่มีข้อมูล</div>';
- o='<svg viewBox="0 0 600 185" width="100%"><text x="20" y="10">สูงสุด '+n2(mx)+' · ต่ำสุด '+n2(mn)+'</text>';var X=function(k){return 20+(n>1?k*560/(n-1):280)};
- v.forEach(function(x,k){if(x==null)return;pp.push(X(k).toFixed(1)+','+(150-(x-mn)/((mx-mn)||1)*120).toFixed(1))});o+='<polyline fill="none" stroke="'+c+'" stroke-width="2.5" points="'+pp.join(' ')+'"/>';
- lb.forEach(function(l,k){if(n<=13||k%Math.ceil(n/12)===0)o+='<text x="'+X(k)+'" y="170" text-anchor="middle">'+l+'</text>'});return o+'</svg>'}
+function kf(x){return x>=1e6?(x/1e6).toFixed(1)+'M':x>=1e4?Math.round(x/1e3)+'k':x>=1e3?(x/1e3).toFixed(1)+'k':Math.round(x)+''}
+function barSvg(lb,S){var n=lb.length,gw=554/n,bw=Math.min(24,gw/(S.length+.5)),mx=1,o;S.forEach(function(x){x.v.forEach(function(y){if(y>mx)mx=y})});o='<svg viewBox="0 0 600 190" width="100%">';
+ for(var g=0;g<=3;g++){var y=150-g*46.6;o+='<line x1="36" x2="592" y1="'+y+'" y2="'+y+'" stroke="var(--bd)" stroke-dasharray="3 4"/><text x="30" y="'+(y+3)+'" text-anchor="end" style="font-size:9px">'+(g?kf(mx*g/3):0)+'</text>'}
+ lb.forEach(function(l,k){var x0=36+k*gw+(gw-bw*S.length)/2;S.forEach(function(x,j){var h=x.v[k]/mx*140;if(h>0)o+='<rect x="'+(x0+j*bw)+'" y="'+(150-h)+'" width="'+(bw-3)+'" height="'+h+'" rx="4" fill="'+x.c+'"><title>'+l+': '+n0(x.v[k])+'</title></rect>'});o+='<text x="'+(36+k*gw+gw/2)+'" y="170" text-anchor="middle">'+l+'</text>'});return o+'</svg>'}
+function lineSvg(lb,v,c){var mn=1e18,mx=-1e18,n=v.length,pp=[],o,f,l;v.forEach(function(x){if(x!=null){mn=Math.min(mn,x);mx=Math.max(mx,x)}});if(mn>mx)return'<div class="k">ไม่มีข้อมูล</div>';
+ o='<svg viewBox="0 0 600 190" width="100%"><text x="36" y="10">สูงสุด '+n2(mx)+' · ต่ำสุด '+n2(mn)+'</text>';var X=function(k){return 36+(n>1?k*554/(n-1):277)},Y=function(x){return 150-(x-mn)/((mx-mn)||1)*120};
+ for(var g=0;g<=3;g++)o+='<line x1="36" x2="592" y1="'+(150-g*40)+'" y2="'+(150-g*40)+'" stroke="var(--bd)" stroke-dasharray="3 4"/>';
+ v.forEach(function(x,k){if(x==null)return;if(f==null)f=k;l=k;pp.push(X(k).toFixed(1)+','+Y(x).toFixed(1))});
+ o+='<polygon fill="'+c+'" opacity=".12" points="'+X(f).toFixed(1)+',150 '+pp.join(' ')+' '+X(l).toFixed(1)+',150"/><polyline fill="none" stroke="'+c+'" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="'+pp.join(' ')+'"/>';
+ if(n<=24)v.forEach(function(x,k){if(x!=null)o+='<circle cx="'+X(k)+'" cy="'+Y(x)+'" r="3.5" fill="var(--card)" stroke="'+c+'" stroke-width="2"><title>'+lb[k]+': '+n2(x)+'</title></circle>'});
+ lb.forEach(function(t,k){if(n<=13||k%Math.ceil(n/12)===0)o+='<text x="'+X(k)+'" y="172" text-anchor="middle">'+t+'</text>'});return o+'</svg>'}
 function charts(){var all=selY==='all',ys=years(),lb=all?ys.map(function(y){return y+543}):MON,z=function(){return lb.map(function(){return 0})},inc=z(),exp=z(),wt=z(),gr=z(),cn=z();
  items.filter(inY).forEach(function(i){var k=all?ys.indexOf(+i.date.slice(0,4)):+i.date.slice(5,7)-1;if(k<0)return;if(i.type==='income'){inc[k]+=i.amount;wt[k]+=i.weight||0;gr[k]+=i.grossAmount||0;cn[k]++}else exp[k]+=i.amount});
  var pr=wt.map(function(w,k){return w?gr[k]/w:null}),bal=[],bl=[],c=0;items.slice().sort(function(a,b){return a.date<b.date?-1:1}).forEach(function(i){c+=i.type==='income'?i.amount:-i.amount;bal.push(c);bl.push(thDate(i.date))});
- var cc=function(t,v){return'<div class="card"><div class="k" style="margin-bottom:6px">'+t+'</div>'+v+'</div>'},lg=' <span class="pos">■ รับสุทธิ</span> <span class="neg">■ จ่าย</span>';
+ var cc=function(t,v){return'<div class="card"><div style="font-weight:700;font-size:14px;margin-bottom:6px">'+t+'</div>'+v+'</div>'},lg=' <span class="pos">■ รับสุทธิ</span> <span class="neg">■ จ่าย</span>';
  return yrs()+cc('รายรับสุทธิ vs รายจ่าย ('+(all?'รายปี':'รายเดือน ปี '+(selY+543))+')'+lg,barSvg(lb,[{v:inc,c:'var(--g)'},{v:exp,c:'var(--r)'}]))
  +cc('ผลผลิตปาล์ม (กก.)',barSvg(lb,[{v:wt,c:'var(--b)'}]))+cc('จำนวนรอบที่ตัด',barSvg(lb,[{v:cn,c:'#c9980f'}]))
  +cc('ราคาเฉลี่ย (บาท/กก.)',lineSvg(lb,pr,'var(--g)'))+cc('กำไรสะสมตั้งแต่เริ่มบันทึก (ทุกปี)',lineSvg(bl,bal,'var(--b)'))}
