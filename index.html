@@ -92,7 +92,7 @@ function doGet(e) {
     var action = e.parameter.action;
     if (action === 'load') {
       var sh = getSheet();
-      return out({ items: parseArr(readBlob(sh, 1)), fertItems: parseArr(readBlob(sh, 2)) });
+      return out({ items: parseArr(readBlob(sh, 1)), fertItems: parseArr(readBlob(sh, 2)), sheetItems: readSheetItems() });
     }
     if (action === 'getFile') {   // ดึงรูปผ่านสคริปต์ (ใช้ได้แม้ไฟล์ไม่ได้แชร์สาธารณะ)
       var f = DriveApp.getFileById(e.parameter.id);
@@ -134,16 +134,50 @@ function doPost(e) {
   } catch (err) { return out({ ok: false, msg: err.toString() }); }
 }
 
+/* ชีต 'รายการ' = ตารางที่แก้ด้วยมือได้ (แถว 1 = หัวตาราง, ข้อมูลเริ่มแถว 2)
+   คอลัมน์: ID | วันที่ | ประเภท(รายรับ/รายจ่าย) | หมวดหมู่ | รายการ | จำนวน/น้ำหนัก | ราคา | รับรวม | ค่าแรง | สุทธิ/รวม | หมายเหตุ | ไฟล์แนบ
+   แอปจะอ่านชีตนี้เป็นข้อมูลหลักทุกครั้งที่เปิด */
+function toISO(v) {
+  if (v instanceof Date) return Utilities.formatDate(v, Session.getScriptTimeZone(), 'yyyy-MM-dd');
+  var s = String(v || '').trim(), m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (m) return m[1] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[3]).slice(-2);
+  m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if (m) { var y = +m[3]; if (y &gt; 2400) y -= 543; return y + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[1]).slice(-2); }
+  return '';
+}
+function num(v) { var n = parseFloat(String(v).replace(/,/g, '')); return isNaN(n) ? 0 : n; }
+function readSheetItems() {
+  try {
+    var sh = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName('รายการ');
+    if (!sh || sh.getLastRow() &lt; 2) return null;
+    var rows = sh.getRange(2, 1, sh.getLastRow() - 1, 12).getValues(), res = [], seen = {};
+    rows.forEach(function(r) {
+      var id = String(r[0] || '').trim(), date = toISO(r[1]);
+      if (!id || !date || seen[id]) return;
+      seen[id] = 1;
+      var inc = /รับ|income/i.test(String(r[2])), q = num(r[5]), p = num(r[6]), gross = num(r[7]), lab = num(r[8]), net = num(r[9]);
+      var files = String(r[11] || '').split(/\s+/).filter(function(u) { return /^https?:/.test(u); })
+        .map(function(u) { return { name: 'ไฟล์แนบ', type: 'image/jpeg', driveUrl: u }; });
+      var o = { id: id, date: date, type: inc ? 'income' : 'expense', category: String(r[3] || ''), desc: String(r[4] || ''), note: String(r[10] || ''), files: files };
+      if (inc) { o.weight = q; o.price = p; o.labor = lab; o.grossAmount = gross || Math.round(q * p * 100) / 100; o.amount = net || Math.round((o.grossAmount - lab) * 100) / 100; }
+      else { o.qty = q; o.unitPrice = p; o.amount = net || Math.round(q * p * 100) / 100; }
+      res.push(o);
+    });
+    return res;
+  } catch (e) { return null; }
+}
 function writeReadableSheet(items) {
   try {
     var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
     var sh2 = ss.getSheetByName('รายการ') || ss.insertSheet('รายการ');
     sh2.clearContents();
-    var rows = [['ID','วันที่','ประเภท','หมวดหมู่','รายการ','น้ำหนัก','ราคา/กก.','รับรวม','ค่าแรง','สุทธิ','หมายเหตุ','ไฟล์แนบ']];
+    var rows = [['ID','วันที่','ประเภท','หมวดหมู่','รายการ','จำนวน/น้ำหนัก','ราคา','รับรวม','ค่าแรง','สุทธิ/รวม','หมายเหตุ','ไฟล์แนบ']];
     items.forEach(function(it) {
+      var inc = it.type === 'income';
       var links = (it.files || []).map(function(f) { return f.driveUrl || ''; }).filter(String).join('\n');
-      rows.push([it.id, it.date, it.type, it.category, it.desc,
-        it.weight||0, it.price||0, it.grossAmount||0, it.labor||0, it.amount||0, it.note||'', links]);
+      rows.push([it.id, it.date, inc ? 'รายรับ' : 'รายจ่าย', it.category || '', it.desc || '',
+        inc ? (it.weight || 0) : (it.qty || 0), inc ? (it.price || 0) : (it.unitPrice || 0),
+        inc ? (it.grossAmount || 0) : '', inc ? (it.labor || 0) : 0, it.amount || 0, it.note || '', links]);
     });
     sh2.getRange(1, 1, rows.length, rows[0].length).setValues(rows);
   } catch(e) { }
@@ -197,7 +231,7 @@ function init(){selY=0;
  if(!hasGas()){try{items=JSON.parse(localStorage.getItem('palm5_items')||'null')||baseItems()}catch(e){items=baseItems()}loaded=true;status('loc');return done()}
  status('load');
  fetch(GAS+'?action=load').then(function(r){return r.json()}).then(function(d){
-  items=Array.isArray(d.items)?d.items:[];fert=Array.isArray(d.fertItems)?d.fertItems:[];loaded=true;
+  items=build(d);fert=Array.isArray(d.fertItems)?d.fertItems:[];loaded=true;
   if(!items.length){items=baseItems();save()}else status('ok');done()
  }).catch(function(){
   try{items=JSON.parse(localStorage.getItem('palm5_cache')||'null')||[];fert=JSON.parse(localStorage.getItem('palm5_fert')||'[]')}catch(e){items=[];fert=[]}
@@ -206,11 +240,26 @@ function init(){selY=0;
 var pend=(function(){try{return JSON.parse(localStorage.getItem('palm5_pend'))||{up:{},del:{},fert:0}}catch(e){return{up:{},del:{},fert:0}}})();
 function mark(id,del,isFert){if(loaded)return;if(isFert)pend.fert=1;else if(del){delete pend.up[id];pend.del[id]=1}else{delete pend.del[id];pend.up[id]=1}try{localStorage.setItem('palm5_pend',JSON.stringify(pend))}catch(e){}}
 function retry(){status('load');fetch(GAS+'?action=load').then(function(r){return r.json()}).then(function(d){
-  var c=Array.isArray(d.items)?d.items:[],m={},arr;c.forEach(function(i){m[i.id]=i});Object.keys(pend.del).forEach(function(id){delete m[id]});items.forEach(function(i){if(pend.up[i.id])m[i.id]=i});
+  var c=build(d),m={},arr;c.forEach(function(i){m[i.id]=i});Object.keys(pend.del).forEach(function(id){delete m[id]});items.forEach(function(i){if(pend.up[i.id])m[i.id]=i});
   arr=c.length?Object.keys(m).map(function(k){return m[k]}):items;if(!pend.fert&&Array.isArray(d.fertItems))fert=d.fertItems;
   items=arr;pend={up:{},del:{},fert:0};try{localStorage.setItem('palm5_pend','{"up":{},"del":{},"fert":0}')}catch(e){}loaded=true;save();done();toast('เชื่อมต่อสำเร็จ — ซิงค์ข้อมูลแล้ว')
  }).catch(function(e){status('err');toast('ยังเชื่อมต่อไม่ได้: '+(e&&e.message||''),false)})}
 function done(){var ys=years();if(!selY)selY=ys.length?ys[ys.length-1]:new Date().getFullYear();render()}
+
+/* ---------- ทำความสะอาดข้อมูล / ชีตเป็นข้อมูลหลัก ---------- */
+function fix(i){var n=function(x){x=parseFloat(x);return isNaN(x)?0:x};
+ if(i.type==='income'){i.weight=n(i.weight);i.price=n(i.price);i.labor=n(i.labor);if(!n(i.grossAmount))i.grossAmount=Math.round(i.weight*i.price*100)/100;if(!n(i.amount))i.amount=Math.round((i.grossAmount-i.labor)*100)/100}
+ else{i.qty=n(i.qty);i.unitPrice=n(i.unitPrice);if(!n(i.amount))i.amount=Math.round(i.qty*i.unitPrice*100)/100}
+ i.amount=n(i.amount);i.files=i.files||[];return i}
+function build(d){var cl=Array.isArray(d.items)?d.items:[],sh=Array.isArray(d.sheetItems)&&d.sheetItems.length?d.sheetItems:null,by={},r;cl.forEach(function(i){by[i.id]=i});
+ r=sh?sh.map(function(x){var o=by[x.id];if(o){x.duration=o.duration||0;if(o.files&&o.files.length)x.files=o.files}return x}):cl;
+ var seen={};return r.filter(function(i){if(!i||!i.id||seen[i.id])return false;seen[i.id]=1;return true}).map(fix)}
+function sig(i){return[i.date,i.type,String(i.desc||'').trim().toLowerCase(),i.weight||i.qty||0,i.price||i.unitPrice||0].join('|')}
+function dupGroups(){var m={},g=[];items.forEach(function(i){(m[sig(i)]=m[sig(i)]||[]).push(i)});Object.keys(m).forEach(function(k){if(m[k].length>1)g.push(m[k])});return g}
+function dupN(){return dupGroups().reduce(function(s,g){return s+g.length-1},0)}
+function dedupe(){var G=dupGroups();if(!G.length)return toast('ไม่พบรายการซ้ำ');var rm=[],ex=[];G.forEach(function(g){var keep=g.slice().sort(function(a,b){return(b.files||[]).length-(a.files||[]).length})[0];g.forEach(function(i){if(i!==keep){rm.push(i);if(ex.length<6)ex.push(thDate(i.date)+' '+i.desc+' ('+n0(i.amount)+')')}})});
+ if(!confirm('พบรายการซ้ำ '+rm.length+' รายการ จะลบและเก็บไว้อย่างละ 1 รายการ\n\n'+ex.join('\n')+(rm.length>6?'\n…':'')))return;
+ var ids={};rm.forEach(function(i){ids[i.id]=1;mark(i.id,1)});items=items.filter(function(i){return!ids[i.id]});save();render();toast('ลบรายการซ้ำ '+rm.length+' รายการแล้ว')}
 function strip(it){if(!it.files||!it.files.length)return it;var c=Object.assign({},it);c.files=it.files.map(function(f){var id=driveId(f);var o={name:f.name,type:f.type,fileId:id,driveUrl:f.driveUrl||(id?'https://drive.google.com/file/d/'+id+'/view':'')};if(!id&&f.dataUrl&&f.dataUrl.length<20000)o.dataUrl=f.dataUrl;return o});return c}
 function save(){
  try{localStorage.setItem('palm5_cache',JSON.stringify(items.map(strip)));localStorage.setItem('palm5_fert',JSON.stringify(fert))}catch(e){}
@@ -277,7 +326,7 @@ function del(id){if(!confirm('ลบรายการนี้?'))return;items=
 /* ---------- แสดงผล ---------- */
 function render(){$('nav').innerHTML=[['dash','📊 ภาพรวม'],['inc','💰 รายรับ'],['exp','🧾 รายจ่าย'],['list','📋 ทั้งหมด'],['fert','🌿 ปุ๋ย'],['ana','🧮 วิเคราะห์'],['chart','📈 กราฟ'],['sum','📅 สรุปรายปี'],['set','⚙️ ตั้งค่า']].map(function(t){var q2=t[1].split(' ');return'<button class="'+(tab===t[0]?'on':'')+'" onclick="tab=\''+t[0]+'\';render();scrollTo(0,0)"><i>'+q2[0]+'</i><span>'+q2[1]+'</span></button>'}).join('');
  $('fabT').textContent=tab==='fert'?'บันทึกปุ๋ย':tab==='exp'?'เพิ่มรายจ่าย':tab==='inc'?'เพิ่มรายรับ':'เพิ่มรายการ';$('app').innerHTML=banner()+({dash:dash,inc:list,exp:list,list:list,fert:fertTab,ana:ana,chart:charts,sum:sumTab,set:sett}[tab])()}
-function banner(){return(!loaded&&hasGas())?'<div class="warn">⚠️ เชื่อมต่อ Cloud ไม่ได้ — เพิ่ม/แก้ไขได้ตามปกติ เก็บในเครื่องก่อนและซิงค์ให้เมื่อเชื่อมต่อได้ <button class="btn" style="padding:5px 12px;font-size:12px;margin-left:6px" onclick="retry()">ลองเชื่อมต่อใหม่</button><div style="font-size:11.5px;margin-top:4px">ถ้ายังไม่หาย: ตรวจว่า Deploy เป็น Web app และ "Who has access: Anyone" แล้วกด 🔍 ทดสอบ ในแท็บตั้งค่า</div></div>':''}
+function banner(){var dn=items.length?dupN():0,dw=dn?'<div class="warn">⚠️ พบรายการซ้ำ '+dn+' รายการ (วันที่ ประเภท รายการ จำนวน ราคาเหมือนกัน) ทำให้ยอดรวมคลาดเคลื่อน <button class="btn" style="padding:5px 12px;font-size:12px;margin-left:6px" onclick="dedupe()">ตรวจและลบรายการซ้ำ</button></div>':'';return dw+((!loaded&&hasGas())?'<div class="warn">⚠️ เชื่อมต่อ Cloud ไม่ได้ — เพิ่ม/แก้ไขได้ตามปกติ เก็บในเครื่องก่อนและซิงค์ให้เมื่อเชื่อมต่อได้ <button class="btn" style="padding:5px 12px;font-size:12px;margin-left:6px" onclick="retry()">ลองเชื่อมต่อใหม่</button><div style="font-size:11.5px;margin-top:4px">ถ้ายังไม่หาย: ตรวจว่า Deploy เป็น Web app และ "Who has access: Anyone" แล้วกด 🔍 ทดสอบ ในแท็บตั้งค่า</div></div>':'')}
 function yrs(){return'<div style="display:flex;gap:6px;overflow-x:auto;margin-bottom:12px">'+['all'].concat(years()).map(function(y){return'<button class="chip '+((y==='all'&&selY==='all')||y===selY?'on':'')+'" onclick="selY='+(y==='all'?"'all'":y)+';render()">'+(y==='all'?'ทั้งหมด':y+543)+'</button>'}).join('')+'</div>'}
 function inY(i){return selY==='all'||+(i.date||'').slice(0,4)===selY}
 function dash(){var L=items.filter(inY),inc=0,exp=0,wt=0,gr=0,tr=0;L.forEach(function(i){if(i.type==='income'){inc+=i.amount;wt+=i.weight||0;gr+=i.grossAmount||0;tr++}else exp+=i.amount});
@@ -297,6 +346,7 @@ function list(){var fx=curFx();return yrs()+'<div style="display:flex;gap:8px;ma
 function lst(){$('lb').innerHTML=lrows()}
 function sett(){return'<div class="card"><div class="k">Google Apps Script URL</div><input id="gu" value="'+esc(GAS)+'" style="margin:6px 0"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onclick="saveUrl()">บันทึก</button><button class="btn o" onclick="testUrl()">🔍 ทดสอบ</button></div><div id="gs" class="s k" style="margin-top:8px"></div></div>'
  +'<div class="card"><div class="k">ข้อมูลเดิมจากตาราง Google Sheet (68 รายการ ปี 2566–2569)</div><div class="s k" style="margin:6px 0">'+(hasBase()?'นำเข้าแล้ว':'ยังไม่ได้นำเข้า')+'</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onclick="imp(0)">นำเข้า (รวมกับที่มี)</button><button class="btn d" onclick="imp(1)">แทนที่ทั้งหมด</button></div></div>'
+ +'<div class="card"><div class="k">ตรวจรายการซ้ำ</div><div class="s k" style="margin:6px 0">'+(dupN()?'พบรายการซ้ำ '+dupN()+' รายการ':'ไม่พบรายการซ้ำ ✅')+' · ชีต "รายการ" ใน Google Sheet เป็นข้อมูลหลัก แก้ในชีตแล้วรีเฟรชแอปได้เลย</div><button class="btn o" onclick="dedupe()">🧹 ตรวจและลบรายการซ้ำ</button></div>'
  +'<div class="card"><div class="k">โค้ด Apps Script (Code.gs) เวอร์ชันล่าสุด</div><div class="s k" style="margin:6px 0">กดปุ่มคัดลอก → วางทับโค้ดเดิมทั้งหมดใน Code.gs → Deploy → Manage deployments → ✏️ → New version → รันฟังก์ชัน authorizeDrive 1 ครั้ง</div><button class="btn" onclick="copyGas()">📋 คัดลอกโค้ด Code.gs</button></div>'
  +'<div class="card"><div class="k">สำรองข้อมูล</div><div style="margin-top:8px"><button class="btn o" onclick="csv()">⬇️ ดาวน์โหลด CSV</button></div><div class="s k" style="margin-top:8px">รายการทั้งหมด '+items.length+' รายการ'+(fert.length?' · บันทึกปุ๋ยเดิม '+fert.length+' รายการ (เก็บไว้ ไม่ถูกแก้ไข)':'')+'</div></div>'}
 
@@ -369,7 +419,7 @@ function charts(){var all=selY==='all',ys=years(),lb=all?ys.map(function(y){retu
  return yrs()+cc('รายรับสุทธิ vs รายจ่าย ('+(all?'รายปี':'รายเดือน ปี '+(selY+543))+')'+lg,barSvg(lb,[{v:inc,c:'var(--g)'},{v:exp,c:'var(--r)'}]))
  +cc('ผลผลิตปาล์ม (กก.)',barSvg(lb,[{v:wt,c:'var(--b)'}]))+cc('จำนวนรอบที่ตัด',barSvg(lb,[{v:cn,c:'#c9980f'}]))
  +cc('ราคาเฉลี่ย (บาท/กก.)',lineSvg(lb,pr,'var(--g)'))+cc('กำไรสะสมตั้งแต่เริ่มบันทึก (ทุกปี)',lineSvg(bl,bal,'var(--b)'))}
-function imp(rep){var b=baseItems();if(rep){if(!confirm('ลบรายการปัจจุบันทั้งหมดแล้วใช้ข้อมูลเดิม 68 รายการ?'))return;items=b}else{var ids={};items.forEach(function(i){ids[i.id]=1});b.forEach(function(i){if(!ids[i.id])items.push(i)})}
+function imp(rep){var b=baseItems();if(rep){if(!confirm('ลบรายการปัจจุบันทั้งหมดแล้วใช้ข้อมูลเดิม 68 รายการ?'))return;items=b}else{var ids={};items.forEach(function(i){ids[i.id]=1;ids[sig(i)]=1});b.forEach(function(i){if(!ids[i.id]&&!ids[sig(i)])items.push(i)})}
  selY=0;save();done();toast('นำเข้าแล้ว — ทั้งหมด '+items.length+' รายการ')}
 function saveUrl(){var u=$('gu').value.trim();if(!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(u))return $('gs').textContent='❌ URL ไม่ถูกต้อง';try{localStorage.setItem('palmv5_gas_custom',u)}catch(e){}GAS=u;toast('บันทึกแล้ว');init()}
 function testUrl(){var u=$('gu').value.trim(),s=$('gs');s.textContent='🔄 กำลังทดสอบ...';fetch(u+'?action=load').then(function(r){return r.json()}).then(function(d){var m='✅ เชื่อมต่อได้ พบ '+(d.items||[]).length+' รายการ';return fetch(u+'?action=getFile&id=test').then(function(r){return r.json()}).then(function(j){s.innerHTML=/unknown action/i.test(j.msg||'')?m+'<br>⚠️ Apps Script ยังเป็นเวอร์ชันเก่า (ยังอัปโหลดรูปไม่ได้) — วางโค้ด Code.gs ใหม่แล้ว Deploy → New version':m+' · รองรับรูปภาพ ✅'})}).catch(function(e){s.innerHTML='❌ เชื่อมต่อไม่ได้ ('+esc(e&&e.message||'')+')<br>ตรวจว่า URL เป็นลิงก์ /exec ของการ Deploy ล่าสุด และตั้ง Who has access = Anyone'})}
